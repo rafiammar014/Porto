@@ -1,0 +1,192 @@
+/* =============================================================================
+   PRINT STYLES — Modal CV (Pratinjau & Cetak)
+   Menghasilkan PDF berlatar putih, rapi, dan ATS-friendly.
+   ============================================================================= */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Sembunyikan seluruh kerangka aplikasi secara total (display:none
+     menghilangkan ruang layout — visibility:hidden tidak cukup karena
+     elemen tetap menempati tinggi halaman). */
+  body > * {
+    display: none !important;
+  }
+
+  /* Tampilkan kembali hanya container modal CV */
+  body > div:has(#cv-print-root),
+  body > div:has(#cv-print-root) * {
+    display: revert !important;
+  }
+
+  /* Kembalikan tampilan modal ke dokumen cetak biasa */
+  body > div:has(#cv-print-root) {
+    position: static !important;
+    display: block !important;
+    inset: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Panel modal */
+  body > div:has(#cv-print-root) > div[role='dialog'] {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    color: #111827 !important;
+  }
+
+  /* Sembunyikan overlay gelap di belakang modal */
+  body > div:has(#cv-print-root) > div[aria-hidden='true'] {
+    display: none !important;
+  }
+
+  /* Judul modal & tombol aksi — tidak perlu dicetak */
+  body > div:has(#cv-print-root) [role='dialog'] > div:first-child,
+  body > div:has(#cv-print-root) [role='dialog'] > div:last-child {
+    display: none !important;
+  }
+
+  /* Area scroll modal */
+  body > div:has(#cv-print-root) [role='dialog'] > div:nth-child(2) {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  /* Area isi CV */
+  #cv-print-root {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* Typography print */
+  #cv-print-root h1,
+  #cv-print-root h2,
+  #cv-print-root h3 {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    background: none !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  #cv-print-root .text-gradient-aurora,
+  #cv-print-root .text-gradient-cyan,
+  #cv-print-root .text-gradient-amber {
+    -webkit-text-fill-color: #1d4ed8 !important;
+    color: #1d4ed8 !important;
+    background: none !important;
+  }
+
+  #cv-print-root p,
+  #cv-print-root li,
+  #cv-print-root dd {
+    color: #1f2937 !important;
+  }
+
+  /* Label kelompok keahlian (dt) — perlu kontras penuh */
+  #cv-print-root dt {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+  }
+
+  #cv-print-root .print-badge {
+    border: 0.5pt solid #d1d5db !important;
+    background: #f3f4f6 !important;
+    color: #374151 !important;
+    -webkit-text-fill-color: #374151 !important;
+    box-shadow: none !important;
+  }
+
+  /* Ikon lokasi/email di header CV */
+  #cv-print-root svg {
+    stroke: #4b5563 !important;
+  }
+
+  #cv-print-root .print-section {
+    margin-bottom: 12pt !important;
+    padding-bottom: 7pt !important;
+    border-bottom: 0.5pt solid #d1d5db !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #cv-print-root ul {
+    list-style: disc;
+    padding-left: 16pt !important;
+    margin: 4pt 0 0;
+  }
+
+  #cv-print-root li {
+    margin-bottom: 2pt;
+  }
+
+  #cv-print-root .print-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Poin bullet pada CV */
+  #cv-print-root li > span[aria-hidden='true'] {
+    background: #9ca3af !important;
+    border-radius: 999px !important;
+  }
+
+  a {
+    text-decoration: none !important;
+    color: #1d4ed8 !important;
+  }
+
+  ::-webkit-scrollbar {
+    display: none !important;
+  }
+}
