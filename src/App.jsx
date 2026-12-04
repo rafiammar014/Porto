@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 
 import BackgroundLayers from './components/background/BackgroundLayers'
 import Navbar from './components/layout/Navbar'
@@ -10,6 +10,7 @@ import Experience from './components/sections/Experience'
 import Contact from './components/sections/Contact'
 import ProjectModal from './components/modals/ProjectModal'
 import CVModal from './components/modals/CVModal'
+import CommandPalette from './components/ui/CommandPalette'
 
 import { navLinks } from './data/portfolioData'
 import { useScrollSpy } from './hooks/useScrollSpy'
@@ -22,9 +23,16 @@ export default function App() {
   const [cvOpen, setCvOpen] = useState(false)
   const [activeProject, setActiveProject] = useState(null)
 
+  // Filter proyek yang dipilih dari Command Palette.
+  const [projectFilter, setProjectFilter] = useState('all')
+
+  const handleFilterProject = useCallback((filterId) => {
+    setProjectFilter(filterId)
+  }, [])
+
   return (
     <div className="relative min-h-screen">
-      {/* Latar parallax berlapis */}
+      {/* Latar obsidian berlapis */}
       <BackgroundLayers />
 
       <Navbar activeId={activeId} onOpenCV={() => setCvOpen(true)} />
@@ -32,7 +40,11 @@ export default function App() {
       <main>
         <Hero onOpenCV={() => setCvOpen(true)} />
         <About />
-        <Projects onOpenProject={setActiveProject} />
+        <Projects
+          onOpenProject={setActiveProject}
+          filter={projectFilter}
+          onFilterChange={setProjectFilter}
+        />
         <Experience onOpenCV={() => setCvOpen(true)} />
         <Contact />
       </main>
@@ -47,6 +59,11 @@ export default function App() {
       />
 
       <CVModal open={cvOpen} onClose={() => setCvOpen(false)} />
+
+      <CommandPalette
+        onOpenCV={() => setCvOpen(true)}
+        onFilterProject={handleFilterProject}
+      />
     </div>
   )
 }

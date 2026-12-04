@@ -14,68 +14,190 @@ const ACCENT_RING = {
 }
 
 /**
- * Thumbnail placeholder — diganti gambar asli bila tersedia (src/data).
+ * Mockup mobile — mini frame smartphone berisi kartu & grafik.
+ */
+function MobileMockup() {
+  return (
+    <div className="relative flex h-full items-center justify-center">
+      {/* Bayangan halus di bawah perangkat */}
+      <div className="absolute bottom-5 h-2 w-20 rounded-full bg-cyan/20 blur-md" />
+
+      {/* Frame smartphone */}
+      <div className="relative h-[150px] w-[78px] rounded-[13px] border border-[rgba(193,232,255,0.28)] bg-gradient-to-b from-[rgba(30,48,80,0.9)] to-[rgba(10,20,40,0.95)] p-1.5 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.8)]">
+        {/* Notch */}
+        <div className="absolute top-1 left-1/2 h-1 w-5 -translate-x-1/2 rounded-full bg-[rgba(193,232,255,0.22)]" />
+
+        {/* Layar */}
+        <div className="relative h-full w-full overflow-hidden rounded-[9px] bg-[rgba(4,12,28,0.92)] px-1.5 pt-4 pb-1.5">
+          {/* Status bar */}
+          <div className="mb-1.5 flex items-center justify-between">
+            <span className="h-0.5 w-3 rounded-full bg-[rgba(193,232,255,0.4)]" />
+            <span className="h-0.5 w-2 rounded-full bg-cyan/60" />
+          </div>
+
+          {/* Header kartu */}
+          <div className="rounded-[4px] border border-cyan/25 bg-cyan/8 p-1">
+            <div className="h-0.5 w-4 rounded-full bg-cyan/50" />
+            <div className="mt-1 h-1 w-7 rounded-full bg-[rgba(193,232,255,0.35)]" />
+          </div>
+
+          {/* Baris data */}
+          <div className="mt-1 space-y-1">
+            <div className="flex items-center justify-between rounded-[3px] bg-white/[0.04] px-1 py-0.5">
+              <span className="h-0.5 w-3.5 rounded-full bg-[rgba(193,232,255,0.3)]" />
+              <span className="h-0.5 w-2 rounded-full bg-[rgba(52,211,153,0.5)]" />
+            </div>
+            <div className="flex items-center justify-between rounded-[3px] bg-white/[0.04] px-1 py-0.5">
+              <span className="h-0.5 w-2.5 rounded-full bg-[rgba(193,232,255,0.3)]" />
+              <span className="h-0.5 w-2.5 rounded-full bg-amber/50" />
+            </div>
+          </div>
+
+          {/* Grafik batang */}
+          <div className="mt-1.5 flex h-7 items-end gap-[3px] rounded-[4px] border border-[rgba(193,232,255,0.1)] bg-white/[0.03] px-1 pb-1">
+            {[40, 65, 35, 80, 55, 95].map((h, i) => (
+              <span
+                key={i}
+                className="flex-1 rounded-t-[1px] bg-gradient-to-t from-cyan/25 to-cyan/75"
+                style={{ height: `${h}%` }}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Mockup web — mini jendela browser/terminal dengan aksen kode & status 200 OK.
+ */
+function WebMockup() {
+  return (
+    <div className="relative flex h-full items-center justify-center">
+      <div className="absolute bottom-5 h-2 w-28 rounded-full bg-violet/20 blur-md" />
+
+      {/* Jendela browser */}
+      <div className="relative w-[190px] overflow-hidden rounded-[9px] border border-[rgba(193,232,255,0.24)] bg-[rgba(8,16,34,0.92)] shadow-[0_10px_30px_-12px_rgba(0,0,0,0.8)]">
+        {/* Title bar */}
+        <div className="flex items-center gap-1 border-b border-[rgba(193,232,255,0.12)] bg-white/[0.04] px-2 py-1.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#ff5f57]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#febc2e]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#28c840]" />
+          {/* URL bar */}
+          <span className="ml-1.5 flex h-3 flex-1 items-center rounded-full bg-[rgba(2,16,36,0.7)] px-1.5 font-mono text-[6px] text-haze/80">
+            api.dev/v1/products
+          </span>
+        </div>
+
+        {/* Isi terminal */}
+        <div className="px-2.5 py-2 font-mono text-[6.5px] leading-[1.55]">
+          <div className="flex items-center gap-1">
+            <span className="text-cyan/70">$</span>
+            <span className="text-[rgba(193,232,255,0.62)]">curl</span>
+            <span className="text-amber/70">-X</span>
+            <span className="text-[rgba(193,232,255,0.62)]">GET</span>
+            <span className="text-[rgba(193,232,255,0.45)]">/api</span>
+          </div>
+          <div className="mt-1 text-[rgba(193,232,255,0.38)]">
+            <span className="text-violet/80">const</span>{' '}
+            <span className="text-cyan/70">res</span>{' '}
+            <span className="text-[rgba(193,232,255,0.55)]">=</span>{' '}
+            <span className="text-amber/70">await</span>{' '}
+            <span className="text-[rgba(193,232,255,0.62)]">fetch()</span>
+          </div>
+
+          {/* Status API */}
+          <div className="mt-1.5 flex items-center gap-1 rounded-[3px] border border-[rgba(52,211,153,0.25)] bg-[rgba(52,211,153,0.08)] px-1.5 py-1">
+            <span className="h-1 w-1 rounded-full bg-mint shadow-[0_0_6px_rgba(52,211,153,0.9)]" />
+            <span className="font-mono text-[6.5px] font-semibold tracking-wider text-mint">
+              200 OK
+            </span>            <span className="ml-auto font-mono text-[5.5px] text-[rgba(193,232,255,0.4)]">
+              42ms
+            </span>
+          </div>
+
+          {/* Baris log */}
+          <div className="mt-1 space-y-0.5">
+            <div className="h-0.5 w-full rounded-full bg-[rgba(193,232,255,0.14)]" />
+            <div className="h-0.5 w-4/5 rounded-full bg-[rgba(193,232,255,0.14)]" />
+            <div className="h-0.5 w-2/3 rounded-full bg-cyan/20" />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Mockup design — mini komponen UI: kartu, color swatches, dan chat preview.
+ */
+function DesignMockup() {
+  return (
+    <div className="relative flex h-full items-center justify-center gap-3 px-2">
+      {/* Kartu UI */}
+      <div className="w-[74px] rounded-[8px] border border-[rgba(193,232,255,0.22)] bg-[rgba(10,20,40,0.9)] p-2 shadow-[0_8px_22px_-10px_rgba(0,0,0,0.8)]">
+        {/* Avatar + judul */}
+        <div className="flex items-center gap-1.5">
+          <span className="h-3 w-3 shrink-0 rounded-full bg-gradient-to-br from-amber to-amber/40" />
+          <span className="h-0.5 w-6 rounded-full bg-[rgba(193,232,255,0.4)]" />
+        </div>
+        {/* Baris teks */}
+        <div className="mt-1.5 space-y-1">
+          <div className="h-0.5 w-full rounded-full bg-[rgba(193,232,255,0.22)]" />
+          <div className="h-0.5 w-3/4 rounded-full bg-[rgba(193,232,255,0.16)]" />
+        </div>
+        {/* Tombol */}
+        <div className="mt-2 h-2.5 w-full rounded-[4px] bg-gradient-to-r from-amber/70 to-amber/35" />
+      </div>
+
+      {/* Panel kanan: swatches + chat */}
+      <div className="flex flex-col gap-2">
+        {/* Color swatches */}
+        <div className="rounded-[8px] border border-[rgba(193,232,255,0.18)] bg-[rgba(10,20,40,0.9)] p-1.5 shadow-[0_8px_22px_-10px_rgba(0,0,0,0.8)]">
+          <div className="mb-1 h-0.5 w-6 rounded-full bg-[rgba(193,232,255,0.35)]" />
+          <div className="grid grid-cols-4 gap-1">
+            {[
+              'from-cyan to-cyan/40',
+              'from-violet to-violet/40',
+              'from-amber to-amber/40',
+              'from-[#34D399] to-[#34D399]/40',
+            ].map((g, i) => (
+              <span
+                key={i}
+                className={`h-3 w-3 rounded-[3px] bg-gradient-to-br ${g}`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Chat preview */}
+        <div className="rounded-[8px] border border-[rgba(193,232,255,0.18)] bg-[rgba(10,20,40,0.9)] p-1.5 shadow-[0_8px_22px_-10px_rgba(0,0,0,0.8)]">
+          <div className="mb-1 flex items-center gap-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-mint shadow-[0_0_5px_rgba(52,211,153,0.9)]" />
+            <span className="h-0.5 w-5 rounded-full bg-[rgba(193,232,255,0.35)]" />
+          </div>
+          {/* Gelembung chat masuk */}
+          <div className="h-1.5 w-8 rounded-full rounded-bl-[2px] bg-cyan/22" />
+          {/* Gelembung chat keluar */}
+          <div className="ml-auto mt-1 h-1.5 w-6 rounded-full rounded-br-[2px] bg-[rgba(193,232,255,0.18)]" />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Thumbnail proyek — ilustrasi UI mockup yang sesuai kategori,
+ * bukan lagi gradasi polos.
  */
 function ProjectThumb({ project }) {
   return (
     <div className="relative h-44 w-full overflow-hidden rounded-2xl border border-[rgba(193,232,255,0.12)] bg-abyss/50">
-      {project.thumbnail === 'grid' ? (
-        <div className="absolute inset-0 grid grid-cols-6 grid-rows-4 gap-1.5 p-3 opacity-70">
-          {Array.from({ length: 24 }).map((_, i) => (
-            <span
-              key={i}
-              className="rounded-[3px]"
-              style={{
-                background:
-                  i % 7 === 0
-                    ? 'rgba(129,140,248,0.55)'
-                    : i % 5 === 0
-                      ? 'rgba(56,189,248,0.42)'
-                      : 'rgba(84,131,179,0.26)',
-              }}
-            />
-          ))}
-        </div>
-      ) : project.thumbnail === 'wave' ? (
-        <svg
-          viewBox="0 0 400 176"
-          preserveAspectRatio="none"
-          className="absolute inset-0 h-full w-full"
-        >
-          <defs>
-            <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#818CF8" stopOpacity="0.05" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M0,120 C60,60 110,150 170,100 C230,50 280,130 340,80 C375,52 390,70 400,60 L400,176 L0,176 Z"
-            fill="url(#waveFill)"
-          />
-          <path
-            d="M0,140 C60,90 115,165 175,120 C235,78 285,148 345,102"
-            fill="none"
-            stroke="rgba(193,232,255,0.5)"
-            strokeWidth="1.6"
-          />
-        </svg>
-      ) : project.thumbnail === 'shapes' ? (
-        <div className="absolute inset-0 flex items-center justify-center gap-3">
-          <span className="h-14 w-14 rotate-12 rounded-2xl border border-amber/45 bg-amber/15" />
-          <span className="h-11 w-11 rounded-full border border-violet/45 bg-violet/15" />
-          <span className="h-16 w-9 -rotate-6 rounded-lg border border-cyan/45 bg-cyan/15" />
-        </div>
-      ) : (
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="relative h-28 w-20">
-            <div className="absolute inset-0 rounded-[10px] border border-cyan/45 bg-gradient-to-b from-cyan/20 to-transparent" />
-            <div className="absolute top-2 left-1/2 h-1 w-6 -translate-x-1/2 rounded-full bg-cyan/50" />
-            <div className="absolute top-6 right-2 left-2 h-1.5 rounded-full bg-cyan/25" />
-            <div className="absolute top-9 right-2 left-2 h-1.5 rounded-full bg-cyan/18" />
-            <div className="absolute right-2 bottom-2 left-2 h-6 rounded-md bg-violet/25" />
-          </div>
-        </div>
-      )}
+      {/* Mockup sesuai kategori */}
+      {project.category === 'mobile' && <MobileMockup />}
+      {project.category === 'web' && <WebMockup />}
+      {project.category === 'design' && <DesignMockup />}
 
       {/* Gradasi aksen penutup */}
       <div
@@ -94,8 +216,22 @@ function ProjectThumb({ project }) {
   )
 }
 
-export default function Projects({ onOpenProject }) {
-  const [filter, setFilter] = useState('all')
+/**
+ * Projects — grid proyek yang bisa difilter.
+ *
+ * Filter bersifat "controlled" bila prop `filter` diberikan (dipakai oleh
+ * Command Palette), dan tetap memakai state internal bila tidak.
+ */
+export default function Projects({ onOpenProject, filter: filterProp, onFilterChange }) {
+  const isControlled = filterProp !== undefined
+  const [internalFilter, setInternalFilter] = useState('all')
+
+  const filter = isControlled ? filterProp : internalFilter
+
+  const setFilter = (id) => {
+    if (!isControlled) setInternalFilter(id)
+    onFilterChange?.(id)
+  }
 
   const visible = useMemo(
     () =>

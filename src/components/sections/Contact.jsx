@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Check,
   Copy,
+  ExternalLink,
   MapPin,
   Send,
 } from 'lucide-react'
@@ -15,6 +16,7 @@ import Button from '../ui/Button'
 import GlassCard from '../ui/GlassCard'
 import SectionHeading from '../ui/SectionHeading'
 import Toast from '../ui/Toast'
+import ContactMessageModal from '../modals/ContactMessageModal'
 
 const socials = [
   {
@@ -49,6 +51,7 @@ const ACCENT_TEXT = {
 export default function Contact() {
   const { copied, copy } = useCopyToClipboard()
   const [toast, setToast] = useState(false)
+  const [messageOpen, setMessageOpen] = useState(false)
 
   const handleCopy = async () => {
     const ok = await copy(profile.email)
@@ -57,6 +60,11 @@ export default function Contact() {
       window.setTimeout(() => setToast(false), 2200)
     }
   }
+
+  // Alternatif cepat: buka langsung di Gmail web (tanpa mailto:).
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent(
+    `Halo ${profile.name}`,
+  )}`
 
   return (
     <section id="contact" className="section-pad relative">
@@ -91,7 +99,9 @@ export default function Contact() {
               </p>
 
               <a
-                href={`mailto:${profile.email}`}
+                href={gmailUrl}
+                target="_blank"
+                rel="noreferrer noopener"
                 className="mt-2.5 inline-block break-all font-display text-xl font-bold text-ink transition-colors duration-300 hover:text-cyan-light sm:text-2xl"
               >
                 {profile.email}
@@ -120,17 +130,28 @@ export default function Contact() {
               <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[rgba(193,232,255,0.16)] to-transparent" />
             </div>
 
-            {/* CTA mailto utama */}
-            <div className="flex justify-center">
+            {/* CTA utama — membuka modal form, bukan mailto: langsung */}
+            <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
               <Button
                 variant="primary"
                 size="lg"
                 shimmer
                 icon={Send}
-                as="a"
-                href={`mailto:${profile.email}?subject=Halo%20${encodeURIComponent(profile.name)}`}
+                onClick={() => setMessageOpen(true)}
               >
                 Kirim Pesan
+              </Button>
+
+              <Button
+                variant="glass"
+                size="lg"
+                icon={ExternalLink}
+                as="a"
+                href={gmailUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                Buka di Gmail Web
               </Button>
             </div>
 
@@ -174,6 +195,11 @@ export default function Contact() {
         show={toast}
         message="Email berhasil disalin!"
         description={profile.email}
+      />
+
+      <ContactMessageModal
+        open={messageOpen}
+        onClose={() => setMessageOpen(false)}
       />
     </section>
   )

@@ -158,13 +158,13 @@ export default function Hero({ onOpenCV }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.75 }}
-            className="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-mono text-[11px] text-haze sm:text-xs lg:justify-start"
+            className="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-mono text-[11px] text-[#94B8E0] sm:text-xs lg:justify-start"
           >
             <span className="flex items-center gap-1.5">
               <MapPin size={13} className="shrink-0 text-cyan" aria-hidden="true" />
               {profile.location}
             </span>
-            <span className="hidden text-steel sm:inline" aria-hidden="true">
+            <span className="hidden text-[#6E93BE] sm:inline" aria-hidden="true">
               ·
             </span>
             <span>{profile.availability.detail}</span>

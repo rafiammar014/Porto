@@ -1,8 +1,10 @@
-# Porto — Portofolio & CV · Midnight Parallax Glassmorphism
+# Porto — Portofolio & CV · Obsidian Silk & Architectural Glass
 
-Website portofolio modern dengan tema **Midnight Parallax Glassmorphism**: latar malam
-berlapis (langit → bintang → gunung → hutan), efek kaca frosted dengan *cursor spotlight*,
-animasi halus, dan CV siap cetak berlatar putih.
+Website portofolio modern untuk **Rafi Ammar — Android & Full-Stack Developer**
+dengan tema **Obsidian Silk & Architectural Glass** (gaya editorial dark glassmorphism):
+latar Deep Obsidian Sapphire berlapis cahaya ambient halus, hairline grid arsitektur,
+efek kaca frosted dengan *specular top border* & *cursor spotlight*, Command Palette (`Ctrl+K`),
+modal Kirim Pesan, serta CV siap cetak 1 halaman A4.
 
 ## Stack
 
@@ -28,7 +30,7 @@ npm run preview      # preview hasil build
 ### Skrip pengujian
 
 ```bash
-npm run test:smoke   # 22 pemeriksaan fungsional (Playwright)
+npm run test:smoke   # 29 pemeriksaan fungsional (Playwright)
 npm run test:content # validasi teks data bebas karakter rusak
 npm run test:a11y    # verifikasi prefers-reduced-motion
 npm run test:print   # verifikasi layout cetak CV
@@ -60,12 +62,28 @@ Untuk menambah proyek, salin satu objek di `projects` dan sesuaikan `category`
 
 ---
 
-## Mengganti latar dengan wallpaper sendiri
+## Mode latar (Obsidian Silk ⇄ Midnight Wallpaper)
 
-Buka **`src/components/background/BackgroundLayers.jsx`** dan ubah baris:
+Tombol kecil di **kanan bawah** layar memungkinkan pengunjung berpindah antara dua
+mode latar:
+
+| Mode | Tampilan |
+|---|---|
+| **Obsidian Silk** (default) | Deep Obsidian Sapphire + 3 ambient light orbs + hairline grid + micro-dust |
+| **Midnight Wallpaper** | Foto nebula/arsitektur statis + overlay gelap kontras tinggi, orbs diredupkan |
+
+Preferensi tersimpan otomatis di `localStorage` (key `porto-bg-mode`) sehingga mode
+yang dipilih tetap aktif saat halaman dimuat ulang.
+
+> Pada `prefers-reduced-motion: reduce` tombol ini disembunyikan dan seluruh
+> animasi latar otomatis dimatikan.
+
+### Menyesuaikan wallpaper sendiri
+
+Buka **`src/components/background/BackgroundLayers.jsx`** dan ubah konstanta:
 
 ```js
-const CUSTOM_WALLPAPER = ''        // ← kosongkan untuk kembali ke gradian
+const CUSTOM_WALLPAPER = ''        // ← kosong = pakai gambar nebula bawaan (Unsplash)
 const OVERLAY_OPACITY = 0.72       // ← makin besar, gambar makin gelap
 ```
 
@@ -93,27 +111,29 @@ src/
 ├── hooks/
 │   ├── useScrollSpy.js          # scroll spy navbar
 │   ├── useReducedMotion.js      # prefers-reduced-motion
+│   ├── useCountUp.js            # animasi angka statistik naik (easeOutExpo)
 │   └── useCopyToClipboard.js    # salin email + fallback
 └── components/
-    ├── background/              # 4 layer parallax
+    ├── background/              # latar Obsidian Silk berlapis
     │   ├── BackgroundLayers.jsx # ← ganti wallpaper di sini
-    │   ├── NightSkyCanvas.jsx   # bintang, shooting star, kunang-kunang
-    │   ├── MountainSilhouette.jsx
-    │   └── PineForest.jsx
+    │   └── NightSkyCanvas.jsx   # partikel micro-dust ambient (60fps)
     ├── layout/
-    │   ├── Navbar.jsx           # floating glass pill + scroll spy
+    │   ├── Navbar.jsx           # floating glass pill + scroll spy + tombol Ctrl+K
     │   └── Footer.jsx
     ├── sections/
     │   ├── Hero.jsx             # typing effect, parallax, CTA amber
-    │   ├── About.jsx            # bento grid + tech stack
-    │   ├── Projects.jsx         # filterable grid
+    │   ├── About.jsx            # bento grid + tech stack + count-up
+    │   ├── Projects.jsx         # filterable grid + mockup per kategori
     │   ├── Experience.jsx       # vertical timeline
-    │   └── Contact.jsx          # copy email + toast mint
+    │   └── Contact.jsx          # modal Kirim Pesan, Gmail Web, salin email
     ├── modals/
     │   ├── ProjectModal.jsx     # detail proyek
-    │   └── CVModal.jsx          # pratinjau + cetak CV
+    │   ├── ContactMessageModal.jsx # form Kirim Pesan + salin draf
+    │   └── CVModal.jsx          # pratinjau + cetak CV 1 halaman A4
     └── ui/
-        ├── GlassCard.jsx        # frosted glass + cursor spotlight
+        ├── CommandPalette.jsx   # navigasi cepat Ctrl+K / ⌘K
+        ├── GlassCard.jsx        # frosted glass + cursor spotlight + specular top border
+        ├── CountUpValue.jsx     # angka statistik yang menghitung naik
         ├── Badge.jsx            # badge multi-warna
         ├── Button.jsx           # amber shimmer / glass outline
         ├── BrandIcons.jsx       # ikon GitHub/LinkedIn/Instagram
@@ -126,12 +146,12 @@ src/
 
 ## Sistem warna (60–30–10)
 
-**60% — Canvas & latar gelap**
-`#021024` Midnight Abyss · `#052659` Deep Navy
+**60% — Canvas & latar obsidian**
+`#030712` Deep Obsidian · `#071124` Obsidian Sapphire
 
 **30% — Glass surface & struktur**
-Kartu `rgba(11,25,48,0.55)` + `backdrop-filter: blur(20px)` · border `rgba(193,232,255,0.16)`
-· `#5483B3` Steel · `#7DA0CA` Haze
+Kartu `rgba(9,17,34,0.58)` + `backdrop-filter: blur(22px)` · border `rgba(255,255,255,0.08)`
+· specular top border `rgba(255,255,255,0.18)` · `#5483B3` Steel · `#7DA0CA` Haze
 
 **Tipografi**
 Heading `#F8FAFC` · Body `#CBD5E1` · Metadata `#7DA0CA`
@@ -148,15 +168,20 @@ Heading `#F8FAFC` · Body `#CBD5E1` · Metadata `#7DA0CA`
 
 ## Fitur
 
-- **Navbar glass melayang** dengan indikator scroll spy (spring animation)
-- **Hero parallax 4 lapis** — langit malam, canvas bintang, gunung berkabut, hutan pinus
-- **Canvas HTML5** — bintang berkelip, shooting star, kunang-kunang amber
+- **Navbar glass melayang** dengan indikator scroll spy (spring animation) & shortcut `Ctrl+K`
+- **Command Palette (`Ctrl+K` / `⌘K`)** — navigasi cepat ke setiap section, filter proyek, salin email, buka Gmail Web, dan pratinjau CV
+- **Latar Obsidian Silk berlapis** — base obsidian sapphire, 3 ambient light orbs (`blur-[140px]`, reaksi scroll halus), hairline grid bermask radial, film grain 2.5%
+- **Partikel Micro-dust Canvas** — partikel ambient halus 60fps yang menghormati `prefers-reduced-motion`
+- **Mode switcher latar** — Obsidian Silk ⇄ Midnight Wallpaper, tersimpan di `localStorage`
+- **Specular Top Border + Cursor Spotlight** pada setiap kartu glass (`GlassCard`)
 - **Typing effect** pada judul peran (bergantian)
-- **Cursor spotlight** pada setiap kartu glass
+- **Count-up statistik** — angka About menghitung naik dengan easing easeOutExpo saat terlihat
+- **Mockup kartu proyek** — mini smartphone (mobile), terminal `200 OK` (web), kartu UI + swatches (design)
 - **Scroll reveal** bertingkat (staggered) via Framer Motion
 - **Filter proyek** interaktif + modal detail
 - **Timeline** dengan rel bercahaya
-- **CV siap cetak** — `@media print` menghasilkan PDF A4 berlatar putih, ATS-friendly
+- **Modal Kirim Pesan** — form Nama/Email/Pesan + tombol Buka di Gmail Web & Salin Draf (menggantikan `mailto:` langsung)
+- **CV siap cetak 1 halaman A4** — `@media print` menghasilkan PDF A4 berlatar putih, ATS-friendly, muat 1 halaman
 - **Salin email** satu klik + toast Emerald Mint
 - **Responsif** penuh (mobile / tablet / desktop)
 - **Aksesibilitas** — hormati `prefers-reduced-motion`, navigasi keyboard, `aria-label`
@@ -171,3 +196,15 @@ Heading `#F8FAFC` · Body `#CBD5E1` · Metadata `#7DA0CA`
   `visibility: hidden` tidak cukup karena elemen tetap menempati tinggi halaman.
 - **Modal CV** memakai `createPortal` agar berada di atas `body` dan mudah di-target
   oleh aturan print.
+- **Mode latar**: preferensi dibaca lewat lazy `useState` initializer agar tidak
+  memicu render tambahan, dan ditulis di dalam updater fungsi sehingga aman dari
+  mode privat browser. Tombol switcher dirender sebagai *sibling* di luar container
+  latar `-z-10` supaya tetap dapat diklik (tidak tertimpa section konten).
+- **Count-up**: `useCountUp` memakai `requestAnimationFrame` dengan easing
+  easeOutExpo, dan baru mulai saat elemen masuk viewport (`useInView`). Pada
+  `prefers-reduced-motion` nilai akhir langsung ditampilkan tanpa animasi.
+- **Filter proyek**: `AnimatePresence mode="popLayout"` mempertahankan kartu yang
+  sedang keluar di DOM selama animasi — pengujian menghitung hanya kartu yang
+  terlihat (opacity ≠ 0).
+- **Warna `mint`**: token ini berupa hex polos, sehingga modifier opacity
+  (`mint/8`) tidak tersedia di Tailwind — gunakan `rgba(52,211,153,…)` eksplisit.

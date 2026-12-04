@@ -1,7 +1,8 @@
-﻿import { chromium } from 'playwright-core'
+import { chromium } from 'playwright-core'
+const URL = process.env.TEST_URL || 'http://127.0.0.1:5173/'
 const b = await chromium.launch()
 const p = await b.newPage({ viewport: { width: 1440, height: 900 } })
-await p.goto('http://127.0.0.1:5173/', { waitUntil: 'networkidle' })
+await p.goto(URL, { waitUntil: 'networkidle' })
 await p.waitForTimeout(2000)
 await p.getByRole('button', { name: /Pratinjau CV/i }).first().click()
 await p.waitForTimeout(1200)

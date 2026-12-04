@@ -2,16 +2,24 @@ import { useEffect, useRef } from 'react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 /**
- * NightSkyCanvas — Layer 2 (HTML5 Canvas)
- *  - Bintang berkelip lembut
- *  - Sesekali bintang jatuh (shooting star)
- *  - Partikel kunang-kunang kecil warna Sunset Amber (#F59E0B)
+ * NightSkyCanvas — micro-dust ambient particles.
  *
- * Di-render sekali pada elemen canvas fixed; parallax offset via prop.
+ * Partikel kecil yang bergerak sangat lambat, tersebar merata di seluruh layar.
+ * Diganti dari jaring bintang/constellation yang ramai menjadi debu ambient
+ * halus agar tampilan tetap elegan dan tenang ala editorial dark.
+ *
+ * - 60fps (requestAnimationFrame) dengan delta-time aware
+ * - Menghormati prefers-reduced-motion (render satu frame statis)
  */
-export default function NightSkyCanvas() {
+export default function NightSkyCanvas({ mode = 'aurora' }) {
   const canvasRef = useRef(null)
   const reduced = useReducedMotion()
+  const modeRef = useRef(mode)
+
+  // Simpan mode saat ini di ref agar callback canvas tidak perlu di-rebind.
+  useEffect(() => {
+    modeRef.current = mode
+  }, [mode])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -24,46 +32,30 @@ export default function NightSkyCanvas() {
     let height = 0
     let dpr = 1
     let animationId = null
+    let lastTime = 0
 
-    /** @type {{x:number,y:number,r:number,base:number,alpha:number,speed:number,twinkle:number}[]} */
-    let stars = []
-    /** @type {{x:number,y:number,vx:number,vy:number,life:number,maxLife:number,len:number}[]} */
-    let shootingStars = []
-    /** @type {{x:number,y:number,r:number,vx:number,vy:number,phase:number,hue:string,alpha:number}[]} */
-    let fireflies = []
+    /** @type {{x:number,y:number,r:number,vx:number,vy:number,alpha:number,phase:number}[]} */
+    let dust = []
 
-    const STAR_COUNT = () =>
-      Math.min(260, Math.round((width * height) / 9000))
+    const DUST_COUNT = () =>
+      Math.min(150, Math.max(45, Math.round((width * height) / 16000)))
 
-    const makeStars = () => {
-      stars = []
-      const count = STAR_COUNT()
+    const makeDust = () => {
+      dust = []
+      const count = DUST_COUNT()
       for (let i = 0; i < count; i += 1) {
-        stars.push({
+        // Posisi acak, ukuran sangat kecil (0.4–1.3px).
+        dust.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          r: Math.random() * 1.25 + 0.25,
-          base: Math.random() * 0.55 + 0.2,
+          r: Math.random() * 0.9 + 0.4,
+          // Kecepatan sangat lambat: 0.05–0.18 px/frame.
+          vx: (Math.random() - 0.5) * 0.14,
+          vy: -(Math.random() * 0.1 + 0.05),
           alpha: 0,
-          speed: Math.random() * 0.0011 + 0.0004,
-          twinkle: Math.random() * Math.PI * 2,
-        })
-      }
-    }
-
-    const makeFireflies = () => {
-      const count = Math.max(8, Math.round(width / 160))
-      fireflies = []
-      for (let i = 0; i < count; i += 1) {
-        fireflies.push({
-          x: Math.random() * width,
-          y: height * (0.35 + Math.random() * 0.6),
-          r: Math.random() * 1.9 + 1.1,
-          vx: (Math.random() - 0.5) * 0.16,
-          vy: (Math.random() - 0.5) * 0.12,
+          // Alpha dasar acak supaya tidak semua partikel sama terang.
+          base: Math.random() * 0.28 + 0.06,
           phase: Math.random() * Math.PI * 2,
-          hue: Math.random() > 0.35 ? '#F59E0B' : '#FB923C',
-          alpha: 0,
         })
       }
     }
@@ -77,119 +69,42 @@ export default function NightSkyCanvas() {
       canvas.style.width = `${width}px`
       canvas.style.height = `${height}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      makeStars()
-      makeFireflies()
+      makeDust()
     }
 
-    const spawnShootingStar = () => {
-      if (shootingStars.length > 2) return
-      const fromLeft = Math.random() > 0.4
-      shootingStars.push({
-        x: fromLeft ? Math.random() * width * 0.5 : width + 30,
-        y: Math.random() * height * 0.42,
-        vx: fromLeft ? 4.2 + Math.random() * 2 : -(4.2 + Math.random() * 2),
-        vy: 1.7 + Math.random() * 1.1,
-        life: 0,
-        maxLife: 68 + Math.random() * 34,
-        len: 120 + Math.random() * 90,
-      })
-    }
+    const drawDust = (delta) => {
+      // Mode wallpaper: debu diredupkan agar foto tetap dominan.
+      const modeFactor = modeRef.current === 'wallpaper' ? 0.35 : 1
 
-    const drawStars = () => {
-      for (const s of stars) {
-        s.twinkle += s.speed * 16
-        const target = s.base + Math.sin(s.twinkle) * 0.35
-        s.alpha += (target - s.alpha) * 0.08
+      for (const d of dust) {
+        d.phase += 0.006 * delta
+        d.x += d.vx * delta
+        d.y += d.vy * delta
 
-        //sedikit berkilau
-        ctx.beginPath()
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(193, 232, 255, ${Math.max(0, s.alpha)})`
-        ctx.fill()
+        // Bungkus di tepi layar ( seamless, tanpa "pop")
+        if (d.x < -10) d.x = width + 10
+        if (d.x > width + 10) d.x = -10
+        if (d.y < -10) d.y = height + 10
+        if (d.y > height + 10) d.y = -10
 
-        if (s.r > 1.05) {
-          ctx.beginPath()
-          ctx.arc(s.x, s.y, s.r * 3.4, 0, Math.PI * 2)
-          ctx.fillStyle = `rgba(56, 189, 248, ${Math.max(0, s.alpha * 0.1)})`
-          ctx.fill()
-        }
-      }
-    }
-
-    const drawShootingStars = () => {
-      for (let i = shootingStars.length - 1; i >= 0; i -= 1) {
-        const m = shootingStars[i]
-        m.life += 1
-        m.x += m.vx
-        m.y += m.vy
-
-        const fade =
-          m.life < 12
-            ? m.life / 12
-            : m.life > m.maxLife - 16
-              ? (m.maxLife - m.life) / 16
-              : 1
-
-        const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * m.len * 0.14, m.y - m.vy * m.len * 0.14)
-        grad.addColorStop(0, `rgba(193, 232, 255, ${Math.max(0, fade * 0.9)})`)
-        grad.addColorStop(0.4, `rgba(56, 189, 248, ${Math.max(0, fade * 0.35)})`)
-        grad.addColorStop(1, 'rgba(56, 189, 248, 0)')
-
-        ctx.strokeStyle = grad
-        ctx.lineWidth = 1.6
-        ctx.lineCap = 'round'
-        ctx.beginPath()
-        ctx.moveTo(m.x, m.y)
-        ctx.lineTo(m.x - m.vx * m.len * 0.14, m.y - m.vy * m.len * 0.14)
-        ctx.stroke()
+        // Denyut halus: alpha menyatu ke nilai dasar.
+        const target = (d.base + Math.sin(d.phase) * 0.06) * modeFactor
+        d.alpha += (target - d.alpha) * 0.04
 
         ctx.beginPath()
-        ctx.arc(m.x, m.y, 1.6, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0, fade)})`
-        ctx.fill()
-
-        if (m.life > m.maxLife) shootingStars.splice(i, 1)
-      }
-    }
-
-    const drawFireflies = () => {
-      for (const f of fireflies) {
-        f.phase += 0.016
-        f.x += f.vx + Math.sin(f.phase) * 0.22
-        f.y += f.vy + Math.cos(f.phase * 0.7) * 0.16
-
-        // bungkus di tepi
-        if (f.x < -20) f.x = width + 20
-        if (f.x > width + 20) f.x = -20
-        if (f.y < -20) f.y = height + 20
-        if (f.y > height + 20) f.y = -20
-
-        const target = 0.32 + Math.sin(f.phase * 1.6) * 0.3
-        f.alpha += (Math.max(0, target) - f.alpha) * 0.05
-
-        // glow
-        const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 7)
-        g.addColorStop(0, `rgba(251, 146, 60, ${Math.max(0, f.alpha * 0.5)})`)
-        g.addColorStop(0.35, `rgba(245, 158, 11, ${Math.max(0, f.alpha * 0.16)})`)
-        g.addColorStop(1, 'rgba(245, 158, 11, 0)')
-        ctx.fillStyle = g
-        ctx.beginPath()
-        ctx.arc(f.x, f.y, f.r * 7, 0, Math.PI * 2)
-        ctx.fill()
-
-        ctx.beginPath()
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(253, 230, 138, ${Math.max(0, f.alpha)})`
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(203, 213, 225, ${Math.max(0, d.alpha)})`
         ctx.fill()
       }
     }
 
-    const frame = () => {
+    const frame = (timestamp) => {
+      // Delta time dibatasi agar partikel tidak melompat setelah tab tidak aktif.
+      const delta = lastTime ? Math.min((timestamp - lastTime) / 16.67, 2) : 1
+      lastTime = timestamp
+
       ctx.clearRect(0, 0, width, height)
-
-      drawStars()
-      drawShootingStars()
-      drawFireflies()
+      drawDust(delta)
 
       animationId = window.requestAnimationFrame(frame)
     }
@@ -198,21 +113,17 @@ export default function NightSkyCanvas() {
     window.addEventListener('resize', resize)
 
     if (reduced) {
-      // Render satu frame statis
+      // Render satu frame statis — debu tetap terlihat namun tidak bergerak.
       ctx.clearRect(0, 0, width, height)
-      drawStars()
-      drawFireflies()
+      for (const d of dust) d.alpha = d.base
+      drawDust(0)
     } else {
       animationId = window.requestAnimationFrame(frame)
     }
 
-    // Interval shooting star
-    const starTimer = reduced ? null : window.setInterval(spawnShootingStar, 4200)
-
     return () => {
       window.removeEventListener('resize', resize)
       if (animationId !== null) window.cancelAnimationFrame(animationId)
-      if (starTimer !== null) window.clearInterval(starTimer)
     }
   }, [reduced])
 

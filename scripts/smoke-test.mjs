@@ -3,10 +3,14 @@
  * interaksi modal/filter berfungsi, dan tidak ada console error.
  */
 import { chromium } from 'playwright-core'
+import { projects, profile } from '../src/data/portfolioData.js'
 
 const URL = process.env.TEST_URL || 'http://127.0.0.1:5173/'
 const results = []
 const errors = []
+
+const TOTAL_PROJECTS = projects.length
+const MOBILE_COUNT = projects.filter((p) => p.category === 'mobile').length
 
 function check(name, pass, detail = '') {
   results.push({ name, pass, detail })
@@ -32,7 +36,7 @@ await page.waitForTimeout(2500)
 check('Judul hero tampil', (await page.locator('#home h1').count()) > 0)
 check(
   'Badge status Mint tampil',
-  (await page.getByText('Tersedia untuk Proyek & Kolaborasi').count()) > 0,
+  (await page.getByText(profile.availability.status).count()) > 0,
 )
 check(
   'CTA Amber "Hubungi Saya" ada',
@@ -46,19 +50,49 @@ for (const id of ['about', 'projects', 'experience', 'contact']) {
 }
 
 // ---------- Filter proyek ----------
-const allCards = await page.locator('#projects article').count()
-check('Grid proyek menampilkan 4 kartu', allCards === 4, `ditemukan ${allCards}`)
+// Catatan: AnimatePresence (mode="popLayout") mempertahankan kartu yang sedang
+// keluar di DOM selama animasi (opacity menuju 0). Jadi kita hitung hanya
+// kartu yang benar-benar terlihat — opacity di atas ambang kecil.
+const VISIBLE_OPACITY = 0.05
+
+const countVisibleCards = () =>
+  page
+    .locator('#projects article')
+    .evaluateAll((els, threshold) =>
+      els.filter((el) => {
+        const style = window.getComputedStyle(el)
+        return (
+          Number(style.opacity) > threshold &&
+          style.visibility !== 'hidden' &&
+          style.display !== 'none'
+        )
+      }).length,
+    VISIBLE_OPACITY,
+    )
+
+const allCards = await countVisibleCards()
+check(
+  `Grid proyek menampilkan ${TOTAL_PROJECTS} kartu`,
+  allCards === TOTAL_PROJECTS,
+  `ditemukan ${allCards}`,
+)
 
 await page.getByRole('tab', { name: /Mobile App/i }).click()
-await page.waitForTimeout(700)
-const mobileCards = await page.locator('#projects article').count()
-check('Filter Mobile App → 1 kartu', mobileCards === 1, `ditemukan ${mobileCards}`)
+await page.waitForTimeout(1600)
+const mobileCards = await countVisibleCards()
+check(
+  `Filter Mobile App → ${MOBILE_COUNT} kartu`,
+  mobileCards === MOBILE_COUNT,
+  `ditemukan ${mobileCards}`,
+)
 
 await page.getByRole('tab', { name: /Semua/i }).click()
-await page.waitForTimeout(700)
+await page.waitForTimeout(1600)
+const backCards = await countVisibleCards()
 check(
-  'Filter Semua → kembali 4 kartu',
-  (await page.locator('#projects article').count()) === 4,
+  `Filter Semua → kembali ${TOTAL_PROJECTS} kartu`,
+  backCards === TOTAL_PROJECTS,
+  `ditemukan ${backCards}`,
 )
 
 // ---------- Modal proyek ----------
@@ -108,6 +142,57 @@ const navActive = await page
   .first()
   .evaluate((el) => el.className)
 check('Scroll spy aktif di Beranda', navActive.includes('text-cyan-light'), navActive)
+
+// ---------- Mode switcher latar ----------
+const switcher = page.getByRole('button', { name: /Beralih ke latar/i }).first()
+check('Tombol mode switcher ada', (await switcher.count()) > 0)
+
+if ((await switcher.count()) > 0) {
+  const labelBefore = await switcher.getAttribute('aria-label')
+  await switcher.click()
+  await page.waitForTimeout(1200)
+  const labelAfter = await switcher.getAttribute('aria-label')
+  check(
+    'Mode switcher mengganti label',
+    labelBefore !== labelAfter,
+    `${labelBefore} → ${labelAfter}`,
+  )
+  const stored = await page.evaluate(() =>
+    window.localStorage.getItem('porto-bg-mode'),
+  )
+  check('Mode tersimpan di localStorage', stored === 'wallpaper', String(stored))
+  // kembalikan ke cosmic
+  await switcher.click()
+  await page.waitForTimeout(800)
+}
+
+// ---------- Count-up statistik ----------
+await page.locator('#about').scrollIntoViewIfNeeded()
+await page.waitForTimeout(2200)
+const statValue = await page
+  .locator('#about .grid.grid-cols-3 > div > p')
+  .first()
+  .textContent()
+check(
+  'Count-up stat menunjukkan nilai akhir',
+  /\d/.test(statValue ?? ''),
+  (statValue ?? '').trim(),
+)
+
+// ---------- Glass edge highlight (specular top border) ----------
+const edgeCount = await page.locator('#about span.border-t-white\\/25').count()
+const specularCount = await page.locator('#about span.via-white\\/25').count()
+check(
+  'GlassCard memiliki pantulan tepi atas',
+  edgeCount + specularCount > 0,
+  `border=${edgeCount} specular=${specularCount}`,
+)
+
+// ---------- Mockup kartu proyek ----------
+const mockupPhone = await page.locator('#projects .rounded-\\[13px\\]').count()
+check('Mockup mobile (frame smartphone) ada', mockupPhone > 0, `${mockupPhone}`)
+const mockupTerm = await page.getByText('200 OK').count()
+check('Mockup web (terminal 200 OK) ada', mockupTerm > 0, `${mockupTerm}`)
 
 // ---------- Responsive ----------
 await page.setViewportSize({ width: 390, height: 844 })

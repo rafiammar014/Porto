@@ -1,190 +1,284 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { useRef } from 'react'
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
+import { useRef, useState } from 'react'
+import { Image, Sparkles } from 'lucide-react'
 import NightSkyCanvas from './NightSkyCanvas'
-import MountainSilhouette from './MountainSilhouette'
-import PineForest from './PineForest'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 /**
  * ============================================================================
- *  BackgroundLayers — Latar parallax berlapis (Hero + seluruh halaman)
+ *  BackgroundLayers — "Obsidian Silk & Architectural Glass"
  * ============================================================================
  *
- *  ►►► CARA GANTI DENGAN WALLPAPER / GAMBAR KUSTOM ◄◄◄
+ *  Tema editorial gelap ala Linear/Vercel: dasar obsidian, cahaya ambient
+ *  halus berbaur, hairline grid, dan butiran film — tanpa ilustrasi kartun.
  *
- *  1. Letakkan file gambar Anda di  /public  (mis. /wallpaper.jpg)
- *  2. Pada file ini, ubah konstanta  CUSTOM_WALLPAPER  di bawah menjadi
- *     path gambar Anda, contoh:
+ *  Layer 1 — Base gradient obsidian (Deep Obsidian Sapphire)
+ *  Layer 2 — Silky Ambient Light Orbs (3 gumpalan, blur-[140px])
+ *  Layer 3 — Architectural Hairline Grid (mask radial elegan)
+ *  Layer 4 — Micro-dust ambient canvas
+ *  Layer 5 — Film grain + vignette
  *
- *        const CUSTOM_WALLPAPER = '/wallpaper.jpg'
- *
- *     Isi dengan string kosong '' untuk kembali ke latar gradasi bawaan.
- *
- *  3. Anda juga bisa menyesuaikan  OVERLAY_OPACITY  :
- *     nilai lebih besar = gambar lebih gelap, teks lebih mudah dibaca.
- *
- *  Layer 1 — Gradasi langit malam + aurora + bulan sabit   (paling lambat)
- *  Layer 2 — Canvas: bintang, shooting star, kunang-kunang  (menengah)
- *  Layer 3 — Siluet pegunungan berkabut + rim light          (menengah)
- *  Layer 4 — Siluet hutan pinus membingkai sisi bawah          (terdepan)
+ *  Mode switcher: "Obsidian Silk" ⇄ "Midnight Wallpaper"
  * ============================================================================
  */
 
-/** <-- GANTI PATH GAMBAR DI SINI. Kosongkan string '' untuk gradian bawaan. */
+/** <-- GANTI PATH GAMBAR DI SINI. Kosongkan string '' untuk gambar nebula bawaan. */
 const CUSTOM_WALLPAPER = ''
 
 /** <-- Kekuatan overlay gelap di atas wallpaper (0–1). Default 0.72 */
 const OVERLAY_OPACITY = 0.72
 
+/** Gambar bawaan bila CUSTOM_WALLPAPER kosong (foto nebula, high-contrast). */
+const FALLBACK_WALLPAPER =
+  'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1920&q=80'
+
+/** Kunci localStorage untuk menyimpan mode latar pilihan pengguna. */
+const MODE_STORAGE_KEY = 'porto-bg-mode'
+
 /* ------------------------------------------------------------------ */
-/*  Layer 1 — Langit malam + aurora + bulan sabit                      */
+/*  Layer 1 — Base: Deep Obsidian Sapphire                              */
 /* ------------------------------------------------------------------ */
-function NightSkyLayer() {
+function ObsidianBase({ mode }) {
+  return (
+    <div className="absolute inset-0" aria-hidden="true">
+      {/* Gradasi dasar — Deep Obsidian Sapphire */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(180deg, #030712 0%, #050B18 35%, #071124 70%, #030712 100%)',
+        }}
+      />
+
+      {/* Wallpaper (custom atau bawaan) — mode Midnight Wallpaper */}
+      {mode === 'wallpaper' && (
+        <>
+          <div
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{
+              backgroundImage: `url(${CUSTOM_WALLPAPER || FALLBACK_WALLPAPER})`,
+            }}
+          />
+          {/* Overlay gelap kontras tinggi agar glassmorphism tetap terbaca */}
+          <div
+            className="absolute inset-0 bg-[#030712]"
+            style={{ opacity: OVERLAY_OPACITY }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(3,7,18,0.85) 0%, rgba(3,7,18,0.6) 45%, rgba(3,7,18,0.9) 100%)',
+            }}
+          />
+        </>
+      )}
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/*  Layer 2 — Silky Ambient Light Orbs + Architectural Hairline Grid    */
+/* ------------------------------------------------------------------ */
+function AmbientOrbsLayer({ mode }) {
   const ref = useRef(null)
+  const reduced = useReducedMotion()
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start start', 'end start'],
   })
 
-  const skyY = useTransform(scrollYProgress, [0, 1], ['0%', '26%'])
-  const auroraY = useTransform(scrollYProgress, [0, 1], ['0%', '14%'])
-  const moonY = useTransform(scrollYProgress, [0, 1], ['0%', '38%'])
-  const skyOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.75])
+  // Reduced motion: orbs diam di posisi awal.
+  const shift = (value) => (reduced ? '0%' : value)
+
+  // Tiga gumpalan cahaya: Sapphire Blue, Indigo, dan aksen Sunset Amber.
+  const orb1X = useTransform(scrollYProgress, [0, 1], ['0%', shift('-10%')])
+  const orb1Y = useTransform(scrollYProgress, [0, 1], ['0%', shift('42%')])
+  const orb1Scale = useTransform(scrollYProgress, [0, 1], [1, 1.16])
+
+  const orb2X = useTransform(scrollYProgress, [0, 1], ['0%', shift('14%')])
+  const orb2Y = useTransform(scrollYProgress, [0, 1], ['0%', shift('-30%')])
+  const orb2Scale = useTransform(scrollYProgress, [0, 1], [1, 0.9])
+
+  const orb3X = useTransform(scrollYProgress, [0, 1], ['0%', shift('6%')])
+  const orb3Y = useTransform(scrollYProgress, [0, 1], ['0%', shift('54%')])
+  const orb3Scale = useTransform(scrollYProgress, [0, 1], [1, 1.2])
+
+  // Di mode wallpaper, ambient diredupkan agar foto tetap dominan.
+  const orbOpacity = mode === 'wallpaper' ? 0.28 : 1
 
   return (
-    <motion.div
-      ref={ref}
-      style={{ y: skyY, opacity: skyOpacity }}
-      className="absolute inset-0"
-    >
-      {/* Gradien dasar — Midnight Abyss → Deep Navy */}
-      <div className="absolute inset-0 bg-night-sky" />
-
-      {/* Wallpaper kustom (opsional) */}
-      {CUSTOM_WALLPAPER && (
-        <>
-          <div
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: `url(${CUSTOM_WALLPAPER})` }}
-            aria-hidden="true"
-          />
-          {/* Overlay gelap agar glassmorphism tetap terbaca */}
-          <div
-            className="absolute inset-0 bg-abyss"
-            style={{ opacity: OVERLAY_OPACITY }}
-            aria-hidden="true"
-          />
-          <div
-            className="absolute inset-0 bg-gradient-to-b from-abyss/70 via-abyss/55 to-abyss"
-            aria-hidden="true"
-          />
-        </>
-      )}
-
-      {/* Nebula Violet — bias cahaya halus */}
+    <div ref={ref} className="absolute inset-0" aria-hidden="true">
+      {/* Sapphire Blue — gumpalan utama kiri atas */}
       <motion.div
-        style={{ y: auroraY }}
-        className="nebula-violet absolute inset-0"
-        aria-hidden="true"
+        style={{ x: orb1X, y: orb1Y, scale: orb1Scale }}
+        className="absolute top-[4%] left-[2%] h-[44vw] w-[44vw] rounded-full blur-[140px] will-change-transform"
+      >
+        <div
+          className="h-full w-full rounded-full transition-opacity duration-700"
+          style={{
+            background:
+              'radial-gradient(circle, #0284C7 0%, rgba(2,132,199,0.30) 42%, transparent 70%)',
+            opacity: 0.2 * orbOpacity,
+          }}
+        />
+      </motion.div>
+
+      {/* Indigo — gumpalan kanan atas, memberi kedalaman */}
+      <motion.div
+        style={{ x: orb2X, y: orb2Y, scale: orb2Scale }}
+        className="absolute top-[22%] right-[0%] h-[46vw] w-[46vw] rounded-full blur-[140px] will-change-transform"
+      >
+        <div
+          className="h-full w-full rounded-full transition-opacity duration-700"
+          style={{
+            background:
+              'radial-gradient(circle, #6366F1 0%, rgba(99,102,241,0.28) 42%, transparent 70%)',
+            opacity: 0.18 * orbOpacity,
+          }}
+        />
+      </motion.div>
+
+      {/* Sunset Amber — aksen hangat tipis di area bawah */}
+      <motion.div
+        style={{ x: orb3X, y: orb3Y, scale: orb3Scale }}
+        className="absolute top-[64%] left-[16%] h-[36vw] w-[36vw] rounded-full blur-[140px] will-change-transform"
+      >
+        <div
+          className="h-full w-full rounded-full transition-opacity duration-700"
+          style={{
+            background:
+              'radial-gradient(circle, #F59E0B 0%, rgba(245,158,11,0.20) 42%, transparent 70%)',
+            opacity: 0.12 * orbOpacity,
+          }}
+        />
+      </motion.div>
+
+      {/* Architectural Hairline Grid — 1px line, memudar elegan ke tepi */}
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)',
+          backgroundSize: '88px 88px',
+          maskImage:
+            'radial-gradient(ellipse at 50% 30%, black 25%, transparent 80%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse at 50% 30%, black 25%, transparent 80%)',
+        }}
       />
+    </div>
+  )
+}
 
-      {/* Nebula Cyan — bias cahaya halus */}
-      <div className="nebula-cyan absolute inset-0" aria-hidden="true" />
+/* ------------------------------------------------------------------ */
+/*  Tombol pengalih mode latar (pojok kanan bawah)                    */
+/* ------------------------------------------------------------------ */
+function BackgroundModeSwitcher({ mode, onToggle }) {
+  const isWallpaper = mode === 'wallpaper'
 
-      {/* Aurora ribbons tipis */}
-      <motion.div
-        style={{ y: auroraY }}
-        className="absolute inset-x-0 top-[8%] h-[46vh] opacity-60 blur-3xl"
-        aria-hidden="true"
-      >
-        <svg
-          viewBox="0 0 1440 420"
-          preserveAspectRatio="none"
-          className="h-full w-full"
+  const label = isWallpaper
+    ? 'Beralih ke latar Obsidian Silk'
+    : 'Beralih ke latar Midnight Wallpaper'
+
+  return (
+    <motion.button
+      type="button"
+      onClick={onToggle}
+      aria-label={label}
+      title={label}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.8, duration: 0.5 }}
+      className="pointer-events-auto fixed right-4 bottom-4 z-50 flex items-center gap-2 rounded-full border border-white/10 bg-[rgba(7,17,36,0.72)] px-3 py-2 font-mono text-[10px] tracking-[0.16em] text-[#94B8E0] uppercase shadow-[0_8px_30px_-8px_rgba(0,0,0,0.8)] backdrop-blur-md transition-colors duration-300 hover:border-white/20 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan sm:right-6 sm:bottom-6"
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={mode}
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.8 }}
+          transition={{ duration: 0.2 }}
+          className="flex items-center gap-1.5"
         >
-          <defs>
-            <linearGradient id="auroraA" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#38BDF8" stopOpacity="0" />
-              <stop offset="35%" stopColor="#38BDF8" stopOpacity="0.28" />
-              <stop offset="65%" stopColor="#818CF8" stopOpacity="0.22" />
-              <stop offset="100%" stopColor="#818CF8" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="auroraB" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#818CF8" stopOpacity="0" />
-              <stop offset="45%" stopColor="#C1E8FF" stopOpacity="0.2" />
-              <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M0,150 C240,60 420,230 700,140 C980,50 1160,190 1440,110 L1440,300 C1180,360 940,240 700,310 C460,380 220,250 0,320 Z"
-            fill="url(#auroraA)"
-          />
-          <path
-            d="M0,250 C260,180 480,320 760,240 C1040,160 1200,280 1440,220 L1440,360 C1200,400 960,320 720,380 C480,440 240,340 0,390 Z"
-            fill="url(#auroraB)"
-          />
-        </svg>
-      </motion.div>
-
-      {/* Bulan sabit bercahaya */}
-      <motion.div
-        style={{ y: moonY }}
-        className="absolute top-[12%] right-[12%] sm:right-[16%]"
-        aria-hidden="true"
-      >
-        <div className="relative h-16 w-16 sm:h-24 sm:w-24">
-          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(193,232,255,0.32),transparent_62%)] blur-xl" />
-          <div className="absolute inset-0 overflow-hidden rounded-full">
-            <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,#E8F4FF,#9CC6E8_55%,#5483B3)]" />
-            <div className="absolute -left-[18%] -top-[14%] h-[115%] w-[115%] rounded-full bg-night-sky" />
-          </div>
-          <div className="absolute inset-0 rounded-full shadow-[0_0_50px_rgba(193,232,255,0.28)]" />
-        </div>
-      </motion.div>
-    </motion.div>
+          {isWallpaper ? (
+            <Image size={13} aria-hidden="true" />
+          ) : (
+            <Sparkles size={13} aria-hidden="true" />
+          )}
+          {isWallpaper ? 'Wallpaper' : 'Silk'}
+        </motion.span>
+      </AnimatePresence>
+    </motion.button>
   )
 }
 
 /* ------------------------------------------------------------------ */
 /*  Root Background                                                     */
 /* ------------------------------------------------------------------ */
-export default function BackgroundLayers({ showForest = true }) {
+export default function BackgroundLayers() {
+  const reduced = useReducedMotion()
+
+  // Baca preferensi tersimpan saat inisialisasi (lazy state initializer)
+  // agar tidak memicu render tambahan setelah mount.
+  const [mode, setMode] = useState(() => {
+    try {
+      const saved = window.localStorage.getItem(MODE_STORAGE_KEY)
+      if (saved === 'wallpaper' || saved === 'aurora') return saved
+    } catch {
+      /* localStorage tidak tersedia (mis. mode privat) — pakai default */
+    }
+    return 'aurora'
+  })
+
+  const toggleMode = () => {
+    setMode((prev) => {
+      const next = prev === 'aurora' ? 'wallpaper' : 'aurora'
+      try {
+        window.localStorage.setItem(MODE_STORAGE_KEY, next)
+      } catch {
+        /* abaikan */
+      }
+      return next
+    })
+  }
+
   return (
-    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-abyss">
-      {/* Layer 1 — langit malam */}
-      <NightSkyLayer />
+    <>
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#030712]">
+        {/* Layer 1 — base obsidian */}
+        <ObsidianBase mode={mode} />
 
-      {/* Layer 2 — canvas bintang & kunang-kunang */}
-      <div className="absolute inset-0">
-        <NightSkyCanvas />
-      </div>
+        {/* Layer 2 — ambient light orbs + architectural hairline grid */}
+        <AmbientOrbsLayer mode={mode} />
 
-      {/* Layer 3 — pegunungan (fixed, parallax via scroll progress internal) */}
-      <div className="absolute inset-0">
-        <MountainSilhouette />
-      </div>
-
-      {/* Layer 4 — hutan pinus (hanya di section hero/atas) */}
-      {showForest && (
+        {/* Layer 3 — micro-dust ambient canvas */}
         <div className="absolute inset-0">
-          <PineForest />
+          <NightSkyCanvas mode={mode} />
         </div>
-      )}
 
-      {/* Grain overlay halus agar gradasi tidak banding */}
-      <div
-        className="absolute inset-0 opacity-[0.035] mix-blend-overlay"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
-        }}
-        aria-hidden="true"
-      />
+        {/* Layer 4 — Subtle Film Grain Overlay (0.025) */}
+        <div
+          className="absolute inset-0 opacity-[0.025] mix-blend-overlay"
+          style={{
+            backgroundImage:
+              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+          }}
+        />
 
-      {/* Vignette penutup agar konten tetap kontras */}
-      <div
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,transparent_35%,rgba(2,16,36,0.75)_100%)]"
-        aria-hidden="true"
-      />
-    </div>
+        {/* Vignette tipis agar konten tetap kontras */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse at 50% 0%, transparent 45%, rgba(3,7,18,0.7) 100%)',
+          }}
+        />
+      </div>
+
+      {/* Tombol pengalih mode latar — di luar container -z-10 agar tetap dapat diklik */}
+      {!reduced && <BackgroundModeSwitcher mode={mode} onToggle={toggleMode} />}
+    </>
   )
 }

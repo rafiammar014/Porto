@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { Code2, Sparkles, Target, User } from 'lucide-react'
 import { profile, techStack } from '../../data/portfolioData'
 import Badge from '../ui/Badge'
+import CountUpValue from '../ui/CountUpValue'
 import GlassCard from '../ui/GlassCard'
 import SectionHeading from '../ui/SectionHeading'
 
@@ -79,7 +80,7 @@ export default function About() {
                             : 'text-[#B7BCFF]',
                       ].join(' ')}
                     >
-                      {stat.value}
+                      <CountUpValue value={stat.value} />
                     </p>
                     <p className="mt-1 font-mono text-[10px] leading-tight tracking-wide text-haze uppercase">
                       {stat.label}
@@ -99,10 +100,10 @@ export default function About() {
               <h3 className="mt-5 text-lg font-bold">Fokus Keahlian</h3>
               <ul className="mt-4 space-y-3.5">
                 {[
-                  'Arsitektur Frontend & State Management',
-                  'Aplikasi Mobile Lintas Platform',
-                  'Sistem Design & Aksesibilitas',
-                  'Optimasi Performa & Core Web Vitals',
+                  'Pengembangan Aplikasi Android Native (Kotlin & Jetpack Compose)',
+                  'Arsitektur Backend & REST API (Node.js, Express & PostgreSQL)',
+                  'Integrasi AI & Multi-Agent System (Gemini & OpenAI API)',
+                  'Desain Antarmuka Modern & Responsif (UI/UX & TypeScript)',
                 ].map((f) => (
                   <li key={f} className="flex items-start gap-2.5">
                     <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-amber" />

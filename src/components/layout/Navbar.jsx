@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { FileText, Menu, X } from 'lucide-react'
+import { FileText, Menu, Search, X } from 'lucide-react'
 import { navLinks, profile } from '../../data/portfolioData'
 import Button from '../ui/Button'
 
@@ -89,6 +89,21 @@ export default function Navbar({ activeId, onOpenCV }) {
 
         {/* Aksi kanan */}
         <div className="flex shrink-0 items-center gap-2">
+          {/* Shortcut Command Palette */}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event('porto:command'))}
+            aria-label="Buka Command Palette"
+            title="Command Palette (Ctrl+K)"
+            className="hidden items-center gap-2 rounded-full border border-white/[0.10] bg-white/[0.03] px-3 py-2 text-haze transition-colors duration-300 hover:border-white/20 hover:text-ink md:flex"
+          >
+            <Search size={14} aria-hidden="true" />
+            <span className="font-mono text-[11px]">Cari</span>
+            <kbd className="rounded border border-white/[0.12] bg-white/[0.05] px-1.5 py-0.5 font-mono text-[9.5px] tracking-wide">
+              ⌘K
+            </kbd>
+          </button>
+
           <Button
             variant="glass"
             size="sm"
@@ -104,7 +119,7 @@ export default function Navbar({ activeId, onOpenCV }) {
             onClick={() => setMenuOpen((v) => !v)}
             aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
             aria-expanded={menuOpen}
-            className="grid h-10 w-10 place-items-center rounded-full border border-[rgba(193,232,255,0.18)] bg-white/[0.04] text-haze transition-colors hover:border-cyan/50 hover:text-cyan-light md:hidden"
+            className="grid h-10 w-10 place-items-center rounded-full border border-white/[0.12] bg-white/[0.04] text-haze transition-colors hover:border-cyan/50 hover:text-cyan-light md:hidden"
           >
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -140,6 +155,23 @@ export default function Navbar({ activeId, onOpenCV }) {
                   </li>
                 ))}
               </ul>
+              <div className="p-2 pt-1 sm:hidden">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false)
+                    window.dispatchEvent(new Event('porto:command'))
+                  }}
+                  className="flex w-full items-center gap-2 rounded-2xl px-4 py-3 text-left text-sm font-medium text-body/80 transition-colors hover:bg-white/[0.05] hover:text-ink"
+                >
+                  <Search size={15} aria-hidden="true" />
+                  Cari & navigasi cepat
+                  <kbd className="ml-auto rounded border border-white/[0.12] bg-white/[0.05] px-1.5 py-0.5 font-mono text-[9.5px] tracking-wide">
+                    ⌘K
+                  </kbd>
+                </button>
+              </div>
+
               <div className="p-2 pt-1 sm:hidden">
                 <Button
                   variant="primary"

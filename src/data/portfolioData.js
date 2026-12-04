@@ -2,38 +2,38 @@
  * =============================================================================
  *  PORTFOLIO DATA — SATU-SATUNYA FILE UNTUK MENGUBAH SELURUH KONTEN
  * =============================================================================
- *  Ganti nilai di bawah ini. Semua komponen membaca dari file ini.
- * .includes `accent` : 'cyan' | 'violet' | 'amber' | 'mint'  (kategori badge)
+ *  Semua komponen membaca data dari file ini.
+ *  Nilai `accent` yang didukung: 'cyan' | 'violet' | 'amber' | 'mint' | 'slate'
  */
 
 export const profile = {
-  name: 'Raka Pradana',
-  initials: 'RP',
+  name: 'Rafi Ammar',
+  initials: 'RA',
   roles: [
-    'Mobile & Full-Stack Developer',
-    'UI/UX Engineer',
-    'Frontend Architect',
+    'Android & Full-Stack Developer',
+    'Kotlin & Jetpack Compose Dev',
+    'Backend & REST API Engineer',
   ],
   location: 'Yogyakarta, Indonesia',
-  email: 'raka.pradana@domain.com',
-  phone: '+62 812 3456 7890',
+  email: 'rafiammar.dev@gmail.com', // TODO: Ganti dengan email aktifmu
+  phone: '+62 812-0000-0000', // TODO: Ganti dengan nomor WhatsApp/HP aktifmu
   tagline:
-    'Merancang dan membangun produk digital yang memadukan arsitektur perangkat lunak yang kokoh dengan antarmuka yang terasa hidup.',
+    'Merancang dan membangun aplikasi mobile Android serta layanan backend yang kokoh, terstruktur, dan memiliki antarmuka yang hidup.',
   summary:
-    'Saya adalah Mobile & Full-Stack Developer dengan 5+ tahun pengalaman membangun aplikasi produksi dari desain sampai deployment. Fokus saya pada performa, aksesibilitas, dan pengalaman pengguna yang bersih di setiap perangkat.',
+    'Mahasiswa Teknologi Informasi di Universitas Muhammadiyah Yogyakarta yang berfokus pada pengembangan aplikasi Android modern (Kotlin & Jetpack Compose) serta arsitektur backend REST API (Node.js & PostgreSQL) dengan integrasi AI.',
   availability: {
-    status: 'Tersedia untuk Proyek & Kolaborasi',
-    detail: 'Freelance / Kontrak / Full-time',
+    status: 'Terbuka untuk Proyek & Kolaborasi',
+    detail: 'Freelance / Magang / Kolaborasi Tim',
   },
   socials: {
-    github: 'https://github.com/username',
-    linkedin: 'https://linkedin.com/in/username',
-    instagram: 'https://instagram.com/username',
+    github: 'https://github.com/rafiammar014',
+    linkedin: 'https://linkedin.com/in/rafiammar014', // TODO: Sesuaikan URL LinkedIn-mu
+    instagram: 'https://instagram.com/rafiammar014', // TODO: Sesuaikan username Instagram-mu
   },
   stats: [
-    { label: 'Proyek Selesai', value: '24+' },
-    { label: 'Tahun Eks.', value: '5+' },
-    { label: 'Teknologi Digunakan', value: '18' },
+    { label: 'Repositori GitHub', value: '68+' },
+    { label: 'Proyek Utama', value: '6+' },
+    { label: 'Tech Stack', value: '15+' },
   ],
 }
 
@@ -49,96 +49,160 @@ export const projectCategories = [
 
 export const projects = [
   {
-    id: 'neobank-mobile',
-    title: 'Neobank — Mobile Banking',
+    id: 'weariq-pos-android',
+    title: 'WearIQ POS — Android Retail App',
     category: 'mobile',
     categoryLabel: 'Mobile App',
     accent: 'cyan',
-    year: '2025',
-    role: 'Mobile Engineer',
+    year: '2026',
+    role: 'Android Developer & UI/UX Designer',
     thumbnail: 'gradient',
     description:
-      'Aplikasi perbankan digital dengan onboarding biometrik, transfer real-time, dan mutual funds.',
+      'Aplikasi kasir (Point of Sale) Android berbasis Kotlin dengan transaksi real-time, manajemen katalog & restok, cetak struk, serta wawasan bisnis berbasis AI.',
     challenge:
-      'Onboarding KYC yang memanjang dan didominasi pengguna baru membuat tingkat retensi 30 hari hanya 42%. Sistem legacy juga tidak modular sehingga setiap fitur baru menambah waktu rilis.',
+      'Operasional toko ritel membutuhkan pencatatan transaksi cepat, kontrol stok yang akurat, serta pemisahan hak akses antara kasir dan pemilik toko dalam satu aplikasi mobile yang tidak kaku.',
     solution:
-      'Membangun ulang fondasi mobile dengan arsitektur offline-first dan state machine untuk alur KYC. Memoduliskan codebase menjadi 4 feature modules, menambahkan biometric re-verification, dan cache terenkripsi sehingga transaksi tetap dapat dipantau saat koneksi hilang.',
-    techStack: ['React Native', 'Expo', 'TypeScript', 'TanStack Query', 'Zustand'],
+      'Membangun klien Android native dengan arsitektur MVVM, sistem autentikasi berbasis peran (Owner & Staff), fitur arsip laporan penjualan CSV khusus Owner, serta mendesain ulang antarmuka animatif agar alur kasir lebih responsif.',
+    techStack: ['Kotlin', 'Android SDK', 'MVVM', 'REST API', 'Material UI'],
     highlights: [
-      'Retensi 30 hari naik 42% → 71%',
-      'Waktu build APK turun 40%',
-      'Skor App Store 4.8 / 5',
+      'Alur transaksi kasir, struk & restok terintegrasi',
+      'Hak akses terpisah Owner & Staff (RBAC)',
+      'Ekspor & arsip laporan penjualan CSV',
     ],
-    links: { github: 'https://github.com/username', demo: 'https://demo.example.com' },
+    links: {
+      github: 'https://github.com/rafiammar014/0027_WearIQPOS',
+      demo: 'https://github.com/rafiammar014/0027_WearIQPOS',
+    },
   },
   {
-    id: 'commerce-api',
-    title: 'Commerce Microservices',
+    id: 'weariq-pos-api',
+    title: 'WearIQ POS API — Multi-Agent AI Backend',
     category: 'web',
     categoryLabel: 'Web & API',
     accent: 'violet',
-    year: '2024',
-    role: 'Backend & API Lead',
+    year: '2026',
+    role: 'Backend & AI Integration Engineer',
     thumbnail: 'grid',
     description:
-      'Backend e-commerce berskala tinggi dengan layanan katalog, keranjang, dan checkout terpisah.',
+      'Layanan REST API terpisah berbasis Node.js & PostgreSQL untuk WearIQ POS dengan autentikasi JWT dan analitik penjualan Multi-Agent AI.',
     challenge:
-      'Katalog dan proses checkout berada pada monolit yang sama. Saat promo besar, sebagian besar trafik menabrak database dan memunculkan error 503.',
+      'Pemrosesan analitik AI dan manajemen data transaksi membutuhkan backend modular yang aman, tahan terhadap gangguan layanan AI eksternal (timeout/rate limit), serta mudah dipelihara.',
     solution:
-      'Memecah monolit menjadi microservices katalog, keranjang, dan pembayaran yang berkomunikasi lewat event bus. Menambahkan Redis untuk caching layer dan circuit breaker pada pemanggilan antar layanan.',
-    techStack: ['Node.js', 'NestJS', 'PostgreSQL', 'Redis', 'Docker'],
+      'Memisahkan layanan backend ke repositori mandiri dengan arsitektur berlapis, mengamankan endpoint menggunakan JWT & middleware otorisasi, serta merancang orkestrasi Multi-Agent AI (Gemini & OpenAI) untuk menghasilkan insight performa toko.',
+    techStack: ['Node.js', 'Express', 'PostgreSQL', 'JWT', 'Gemini & OpenAI API'],
     highlights: [
-      'Uptime 99.98% saat flash sale',
-      'p95 response turun ke 120ms',
-      'Menangani 12k RPS',
+      'Arsitektur REST API modular & terpisah dari klien',
+      'Multi-Agent AI store insights untuk analisis penjualan',
+      'Keamanan endpoint dengan JWT & role validation',
     ],
-    links: { github: 'https://github.com/username', demo: 'https://demo.example.com' },
+    links: {
+      github: 'https://github.com/rafiammar014/0027_API_WearIQPOS',
+      demo: 'https://github.com/rafiammar014/0027_API_WearIQPOS',
+    },
   },
   {
-    id: 'saas-analytics',
-    title: 'Insightly Analytics',
-    category: 'web',
-    categoryLabel: 'Web & API',
-    accent: 'violet',
-    year: '2024',
-    role: 'Frontend Lead',
-    thumbnail: 'wave',
-    description:
-      'Dashboard analitik real-time dengan visualisasi data interaktif dan laporan otomatis.',
-    challenge:
-      'Klien struggled Stor analyzing data dari banyak sumber dan membutuhkan laporan yang dapat dikustomisasi sesuai kebutuhan tim.',
-    solution:
-      'Membangun dashboard berbasis komponen komposable dengan virtualized chart rendering dan query builder visual. Ditambah scheduled reports via service worker agar tetap terkirim meski browser ditutup.',
-    techStack: ['Next.js', 'TypeScript', 'D3.js', 'Tailwind CSS', 'PostgreSQL'],
-    highlights: [
-      'Render chart 10x lebih cepat',
-      'Ganti dashboard 4x lebih cepat',
-      'Menangani 500+ concurrent user',
-    ],
-    links: { github: 'https://github.com/username', demo: 'https://demo.example.com' },
-  },
-  {
-    id: 'design-system',
-    title: 'Nova Design System',
+    id: 'subtrack-compose',
+    title: 'SubTrack — Subscription & Bill Tracker',
     category: 'design',
     categoryLabel: 'UI/UX',
     accent: 'amber',
-    year: '2023',
-    role: 'UI/UX Engineer',
+    year: '2026',
+    role: 'Mobile UI/UX & Compose Developer',
     thumbnail: 'shapes',
     description:
-      'Design system terpadu dengan 60+ komponen, token warna tematik, dan dokumentasi interaktif.',
+      'Aplikasi Android berbasis Jetpack Compose bertema Monochrome Indigo untuk melacak langganan digital, pengingat tagihan, dan pembagian biaya bersama.',
     challenge:
-      'Tim produk menggunakan 4 library berbeda sehingga UI tidak konsisten antar halaman dan developerilin membutuhkan waktu lama membuat komponen dasar.',
+      'Pengguna sering lupa jadwal perpanjangan berbagai layanan digital (streaming, musik, cloud) serta kesulitan mencatat bukti bayar dan patungan langganan bersama teman atau keluarga.',
     solution:
-      'Menyusun design token berlapis dengan dukungan mode gelap/terang, membangun 60+ komponen aksesibel berbasis Radix, serta membuat playground dokumentasi interaktif yang terhubung langsung ke package npm.',
-    techStack: ['React', 'Tailwind CSS', 'Radix UI', 'Storybook', 'Figma'],
+      'Merancang identitas visual minimalis bertema Monochrome Indigo lengkap dengan ikon vektor SVG kustom, dashboard pemantauan tagihan mendatang, riwayat pembayaran dengan lampiran foto struk, serta fitur shared subscription.',
+    techStack: ['Kotlin', 'Jetpack Compose', 'Room Database', 'Material 3', 'SVG Vector'],
     highlights: [
-      'UI consistency meningkat 78%',
-      'Waktu buat form turun 60%',
-      'Audit WCAG 2.1 AA passed',
+      'Antarmuka deklaratif penuh dengan Jetpack Compose',
+      'Penyimpanan lokal riwayat & bukti pembayaran',
+      'Sistem pelacakan patungan (shared subscriptions)',
     ],
-    links: { github: 'https://github.com/username', demo: 'https://demo.example.com' },
+    links: {
+      github: 'https://github.com/rafiammar014',
+      demo: 'https://github.com/rafiammar014',
+    },
+  },
+  {
+    id: 'razhcloth-web',
+    title: 'RazhCloth — Modern Apparel Storefront',
+    category: 'web',
+    categoryLabel: 'Web & API',
+    accent: 'violet',
+    year: '2026',
+    role: 'Frontend Developer',
+    thumbnail: 'wave',
+    description:
+      'Platform web etalase brand pakaian berbasis TypeScript dengan tata letak responsif, eksplorasi katalog produk, dan navigasi modern.',
+    challenge:
+      'Menyajikan katalog produk fesyen secara visual agar tetap cepat diakses di perangkat mobile maupun desktop tanpa membuat tampilan terasa penuh.',
+    solution:
+      'Mengembangkan antarmuka web berbasis TypeScript dengan komponen UI modular, grid katalog yang bersih, serta tipografi kontras tinggi untuk menonjolkan detail produk.',
+    techStack: ['TypeScript', 'React', 'Tailwind CSS', 'Vite'],
+    highlights: [
+      'Type-safe codebase dengan TypeScript',
+      'Tata letak katalog responsif lintas perangkat',
+      'Struktur komponen UI yang bersih dan ringan',
+    ],
+    links: {
+      github: 'https://github.com/rafiammar014/RazhCloth_Beta',
+      demo: 'https://github.com/rafiammar014/RazhCloth_Beta',
+    },
+  },
+  {
+    id: 'allergy-monitor-app',
+    title: 'AllerTrack — Food Allergy & Symptom Monitor',
+    category: 'web',
+    categoryLabel: 'Web & API',
+    accent: 'mint',
+    year: '2026',
+    role: 'Software Developer',
+    thumbnail: 'grid',
+    description:
+      'Aplikasi pemantauan gejala klinis dan pencatatan riwayat alergi makanan berbasis C# untuk membantu pelacakan pemicu alergi secara terstruktur.',
+    challenge:
+      'Pencatatan reaksi alergi makanan secara manual sering menyulitkan pelacakan pola bahan makanan pemicu dan tingkat keparahan gejala dari waktu ke waktu.',
+    solution:
+      'Membangun sistem pencatatan terstruktur berbasis C# dengan manajemen riwayat konsumsi, klasifikasi tingkat gejala, serta pencarian histori alergi yang cepat.',
+    techStack: ['C#', '.NET', 'OOP', 'Relational DB'],
+    highlights: [
+      'Pencatatan riwayat alergi & log gejala terstruktur',
+      'Klasifikasi pemicu makanan untuk analisis pola',
+      'Arsitektur berorientasi objek yang modular',
+    ],
+    links: {
+      github: 'https://github.com/rafiammar014/A15_Aplikasi-Monitoring-Gejala-dan-Riwayat-Alergi-Makanan_',
+      demo: 'https://github.com/rafiammar014/A15_Aplikasi-Monitoring-Gejala-dan-Riwayat-Alergi-Makanan_',
+    },
+  },
+  {
+    id: 'ai-web-chatbot',
+    title: 'SmartAssist — Interactive AI Chatbot UI',
+    category: 'design',
+    categoryLabel: 'UI/UX',
+    accent: 'amber',
+    year: '2026',
+    role: 'Frontend & AI Integration Developer',
+    thumbnail: 'gradient',
+    description:
+      'Antarmuka chatbot AI responsif dengan alur percakapan real-time, indikator pengetikan dinamis, dan tata letak modern yang ringan.',
+    challenge:
+      'Banyak antarmuka chatbot sederhana terasa kaku saat menunggu respons model AI dan kurang nyaman dibaca pada layar perangkat mobile.',
+    solution:
+      'Merancang UI percakapan dengan animasi transisi pesan yang halus, indikator status respons, serta kontras tipografi tinggi untuk keterbacaan optimal.',
+    techStack: ['JavaScript', 'CSS3', 'HTML5', 'AI API'],
+    highlights: [
+      'Animasi bubble chat & typing indicator responsif',
+      'Tata letak adaptif untuk desktop maupun mobile',
+      'Struktur frontend ringan tanpa dependensi berat',
+    ],
+    links: {
+      github: 'https://github.com/rafiammar014/027_Chatbot',
+      demo: 'https://github.com/rafiammar014/027_Chatbot',
+    },
   },
 ]
 
@@ -149,42 +213,32 @@ export const timeline = [
   {
     id: 'exp-1',
     type: 'work',
-    period: '2023 — Sekarang',
-    title: 'Senior Frontend Engineer',
-    org: 'Nimbus Labs · Yogyakarta',
+    period: '2026 — Sekarang',
+    title: 'Android & Full-Stack Developer (Project-Based)',
+    org: 'WearIQ POS & SubTrack · Yogyakarta',
     description:
-      'Memimpin tim frontend 5 orang untuk membangun produk fintech dan e-commerce. Menerapkan standar kode, code review, dan pipeline CI/CD.',
-    tags: ['React', 'TypeScript', 'Next.js'],
+      'Merancang dan membangun sistem Point of Sale end-to-end (Android Kotlin + Node.js/PostgreSQL) lengkap dengan dokumentasi SRS/PRD, integrasi Multi-Agent AI, serta aplikasi pelacak langganan berbasis Jetpack Compose.',
+    tags: ['Kotlin', 'Jetpack Compose', 'Node.js', 'PostgreSQL'],
   },
   {
     id: 'exp-2',
     type: 'work',
-    period: '2021 — 2023',
-    title: 'Mobile Developer',
-    org: 'Kreasi Digital · Remote',
+    period: '2025 — 2026',
+    title: 'Backend & Software Engineering Explorer',
+    org: '68+ Repositori Open Source · GitHub',
     description:
-      'Membangun aplikasi Android & iOS lintas platform untuk klien ritel dan F&B, mulai dari riset hingga rilis App Store.',
-    tags: ['React Native', 'Firebase', 'Node.js'],
-  },
-  {
-    id: 'exp-3',
-    type: 'work',
-    period: '2020 — 2021',
-    title: 'Frontend Engineer',
-    org: 'Studio Tiga Belas · Bandung',
-    description:
-      'Merancang dan mengimplementasikan landing page serta web interaktif untuk brand lokal dan NutriShop, LIST/HK, dan Eight Hours.',
-    tags: ['Vue', 'GSAP', 'WordPress'],
+      'Mengembangkan berbagai implementasi REST API dengan Clean Architecture, ORM, autentikasi JWT, integrasi chatbot AI, aplikasi desktop C#, serta web interaktif berbasis React dan TypeScript.',
+    tags: ['REST API', 'Clean Architecture', 'TypeScript', 'C#'],
   },
   {
     id: 'edu-1',
     type: 'education',
-    period: '2016 — 2020',
-    title: 'S1 Teknik Informatika',
-    org: 'Universitas Gadjah Mada',
+    period: '2024 — Sekarang',
+    title: 'S1 Teknologi Informasi',
+    org: 'Universitas Muhammadiyah Yogyakarta',
     description:
-      'Fokus pada Pemrograman Berorientasi Objek, Struktur Data, Basis Data, dan Human-Computer Interaction. IPK 3.78.',
-    tags: ['A+', 'Skripsi: Sistem Rekomendasi'],
+      'Menempuh studi Teknologi Informasi dengan fokus pada Pengembangan Aplikasi Mobile, Pengembangan Web & Service, Basis Data Relasional, Struktur Data, dan Rekayasa Perangkat Lunak.',
+    tags: ['Teknologi Informasi', 'Mobile & Web Dev', 'Database Systems'],
   },
 ]
 
@@ -195,22 +249,22 @@ export const techStack = [
   {
     group: 'Mobile',
     accent: 'cyan',
-    items: ['React Native', 'Expo', 'Flutter', 'Swift', 'Kotlin'],
+    items: ['Kotlin', 'Jetpack Compose', 'Android SDK', 'MVVM', 'Room DB'],
   },
   {
     group: 'Frontend',
     accent: 'violet',
-    items: ['React', 'Next.js', 'TypeScript', 'Vue', 'Tailwind CSS'],
+    items: ['React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML & CSS'],
   },
   {
     group: 'Backend & API',
     accent: 'amber',
-    items: ['Node.js', 'NestJS', 'Express', 'PostgreSQL', 'Redis'],
+    items: ['Node.js', 'Express', 'REST API', 'JWT Auth', 'Python & C#'],
   },
   {
-    group: 'Tools & Design',
+    group: 'Database & Tools',
     accent: 'slate',
-    items: ['Git', 'Docker', 'Figma', 'Storybook', 'CI/CD'],
+    items: ['PostgreSQL', 'MySQL', 'Git & GitHub', 'Figma', 'AI API Integration'],
   },
 ]
 
@@ -230,51 +284,44 @@ export const navLinks = [
  */
 export const cvData = {
   summary:
-    'Frontend & Mobile Engineer dengan pengalaman 5+ tahun membangun produk digital dan mobile berskala besar. Terlibat dari tahap desain hingga deployment, dengan fokus pada performa, aksesibilitas, dan arsitektur perangkat lunak yang mudah dirawat.',
+    'Mahasiswa S1 Teknologi Informasi Universitas Muhammadiyah Yogyakarta dengan fokus pada pengembangan aplikasi Android (Kotlin & Jetpack Compose) dan layanan backend REST API (Node.js & PostgreSQL). Berpengalaman merancang arsitektur perangkat lunak end-to-end, autentikasi berbasis peran, serta integrasi AI.',
   skills: [
-    { group: 'Frontend', items: 'React, Next.js, TypeScript, Vue, Tailwind CSS, Framer Motion' },
-    { group: 'Mobile', items: 'React Native, Expo, Flutter, Swift, Kotlin' },
-    { group: 'Backend', items: 'Node.js, NestJS, Express, REST & GraphQL' },
-    { group: 'Database', items: 'PostgreSQL, MySQL, Redis, MongoDB' },
-    { group: 'Tools', items: 'Git, Docker, Figma, Storybook, CI/CD, Jest, Playwright' },
+    { group: 'Mobile', items: 'Kotlin, Jetpack Compose, Android SDK, MVVM Architecture, Room Database' },
+    { group: 'Frontend', items: 'React, TypeScript, JavaScript (ES6+), Tailwind CSS, HTML5, CSS3' },
+    { group: 'Backend & API', items: 'Node.js, Express, RESTful API, JWT Authentication, Clean Architecture' },
+    { group: 'Database', items: 'PostgreSQL, MySQL, SQLite' },
+    { group: 'Languages & Tools', items: 'C#, Python, C++, Git, GitHub, Figma, Postman, SRS/PRD Documentation' },
   ],
   experience: [
     {
-      period: '2023 — Sekarang',
-      title: 'Senior Frontend Engineer',
-      org: 'Nimbus Labs, Yogyakarta',
+      period: '2026 — Sekarang',
+      title: 'Android & Full-Stack Developer (Project-Based)',
+      org: 'WearIQ POS & SubTrack, Yogyakarta',
       points: [
-        'Memimpin tim frontend 5 orang untuk platform fintech dan e-commerce.',
-        'Menurunkan waktu build produksi 40% dengan optimasi pipeline dan code splitting.',
-        'Menetapkan standar aksesibilitas WCAG 2.1 AA di seluruh produk.',
+        'Membangun aplikasi kasir Android (WearIQ POS) dengan Kotlin, manajemen inventaris, struk transaksi, dan ekspor laporan penjualan CSV.',
+        'Mengembangkan layanan backend terpisah (Node.js & PostgreSQL) dengan autentikasi JWT, pembagian hak akses Owner/Staff, dan fitur Multi-Agent AI store insights.',
+        'Merancang aplikasi pelacak langganan digital (SubTrack) menggunakan Jetpack Compose dengan tema Monochrome Indigo dan penyimpanan riwayat pembayaran.',
       ],
     },
     {
-      period: '2021 — 2023',
-      title: 'Mobile Developer',
-      org: 'Kreasi Digital, Remote',
+      period: '2025 — 2026',
+      title: 'Web & Backend Development Projects',
+      org: 'Independent & Academic Repositories, Yogyakarta',
       points: [
-        'Mengembangkan aplikasi Android & iOS lintas platform untuk 8+ klien.',
-        'Meningkatkan retention 30 hari sebesar 29 poin lewat optimasi UX.',
-        'Menyusun pipeline CI/CD otomatis untuk rilis multi-channel.',
-      ],
-    },
-    {
-      period: '2020 — 2021',
-      title: 'Frontend Engineer',
-      org: 'Studio Tiga Belas, Bandung',
-      points: [
-        'Merancang dan mengimplementasikan web interaktif untuk brand lokal.',
-        'Berkonsentrasi pada optimasi Core Web Vitals dan SEO teknis.',
+        'Mengimplementasikan pola Clean Architecture, ORM, middleware layer, dan manajemen file pada layanan backend Node.js.',
+        'Membangun antarmuka web responsif berbasis TypeScript dan React (RazhCloth) serta aplikasi monitoring berbasis C#.',
       ],
     },
   ],
   education: [
     {
-      period: '2016 — 2020',
-      title: 'S1 Teknik Informatika',
-      org: 'Universitas Gadjah Mada',
-      points: ['IPK 3.78 / 4.00', 'Skripsi: Sistem Rekomendasi Berbasis Collaborative Filtering'],
+      period: '2024 — Sekarang',
+      title: 'S1 Teknologi Informasi',
+      org: 'Universitas Muhammadiyah Yogyakarta',
+      points: [
+        'Fokus pada Pengembangan Aplikasi Mobile, Pengembangan Web Service, Basis Data, dan Rekayasa Perangkat Lunak.',
+        'Aktif mengelola 68+ repositori kode dan dokumentasi teknis perangkat lunak (SRS & PRD).',
+      ],
     },
   ],
 }

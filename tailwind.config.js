@@ -4,11 +4,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        /* ===== 60% — Canvas & Latar Gelap ===== */
-        abyss: '#021024',
-        navy: '#052659',
+        /* ===== 60% — Canvas & Latar Obsidian ===== */
+        abyss: '#030712',
+        navy: '#071124',
         /* ===== 30% — Glass Surface & Struktur ===== */
-        glass: 'rgba(11, 25, 48, 0.55)',
+        glass: 'rgba(9, 17, 34, 0.58)',
         steel: '#5483B3',
         haze: '#7DA0CA',
         /* ===== Tipografi ===== */

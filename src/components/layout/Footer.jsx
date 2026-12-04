@@ -17,13 +17,13 @@ export default function Footer() {
     { label: 'Instagram', href: profile.socials.instagram, icon: InstagramIcon },
     {
       label: 'Email',
-      href: `mailto:${profile.email}`,
+      href: `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(profile.email)}`,
       icon: Mail,
     },
   ]
 
   return (
-    <footer className="relative border-t border-[rgba(193,232,255,0.12)] pt-12 pb-8">
+    <footer className="relative border-t border-white/[0.08] pt-12 pb-8">
       <div className="container-app">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           {/* Brand */}
@@ -80,7 +80,7 @@ export default function Footer() {
                       rel="noreferrer noopener"
                       aria-label={s.label}
                       title={s.label}
-                      className="grid h-10 w-10 place-items-center rounded-full border border-[rgba(193,232,255,0.16)] bg-white/[0.03] text-haze transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan/50 hover:text-cyan-light"
+                      className="grid h-10 w-10 place-items-center rounded-full border border-white/[0.10] bg-white/[0.03] text-haze transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan/50 hover:text-cyan-light"
                     >
                       <Icon size={16} strokeWidth={2.1} />
                     </a>
@@ -92,7 +92,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[rgba(193,232,255,0.1)] pt-6 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-6 sm:flex-row">
           <p className="font-mono text-[11px] text-steel">
             © {CURRENT_YEAR} {profile.name}. Seluruh hak cipta dilindungi.
           </p>
@@ -105,7 +105,7 @@ export default function Footer() {
               type="button"
               onClick={() => scrollTo('home')}
               aria-label="Kembali ke atas"
-              className="grid h-9 w-9 place-items-center rounded-full border border-[rgba(193,232,255,0.16)] bg-white/[0.03] text-haze transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan/50 hover:text-cyan-light"
+              className="grid h-9 w-9 place-items-center rounded-full border border-white/[0.10] bg-white/[0.03] text-haze transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan/50 hover:text-cyan-light"
             >
               <ArrowUp size={15} />
             </button>
